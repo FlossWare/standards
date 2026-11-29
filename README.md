@@ -43,6 +43,7 @@ Architecture decisions are documented as ADRs under [`adr/`](adr/).
 | [ADR-0032](adr/ADR-0032-language-neutral-multi-protocol-service-contracts.md) | Language-Neutral Multi-Protocol Service Contracts (Proposed) |
 | [ADR-0033](adr/ADR-0033-composable-and-decoratable-contract-implementations.md) | Composable and Decoratable Contract Implementations (Proposed) |
 | [ADR-0034](adr/ADR-0034-runtime-function-namespaces-and-service-exposure.md) | Runtime Function Namespaces and Service Exposure (Proposed) |
+| [ADR-0035](adr/ADR-0035-model-cost-tiers.md) | Model Cost Tiers for Multi-Model Workflows |
 
 New ADRs SHOULD use [`adr/TEMPLATE.md`](adr/TEMPLATE.md).
 
