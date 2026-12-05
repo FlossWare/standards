@@ -47,3 +47,38 @@ cluster. OOP discipline applies to infrastructure:
 
 Supersedes the "shared data plane" framing used informally during the
 rebuild. Related: #95 (injected model routes), ADR-0036 (data plane).
+
+## Amendment 2 (2026-12-04): two axes, and construction from an instance spec
+
+**Axis 1 — implementation pluggability.** Dependencies bind to CONTRACTS
+with multiple realizations (ADR-0024 families): queue (redis | postgres
+| …), coverage (lmdb | postgres), vectors (qdrant | pgvector),
+persistence. The engine speaks only the contract, never an
+implementation's dialect.
+
+**Axis 2 — internal or external placement.** Each binding points at a
+member the instance hosts (internal) or an external service (managed
+cloud, another box, another instance's interface). Placement is wiring
+alone — invisible to the engine, decided per construction.
+
+**Construction.** Today's wiring is static (hand-stamped env files).
+The constructor argument is an **instance spec** — a single declarative
+artifact (per-VM, stored on the instance's disk, written at first
+construction):
+
+```yaml
+# ensemble-01.spec.yaml (the only hand-authored artifact)
+queue:   {impl: redis, placement: internal}
+coverage:{impl: lmdb,  placement: external, ref: "laptop-02 ledger"}
+models:  {routes: [gpu-embed, enmaas(internal_only)], placement: mixed}
+feed:    {impl: gateway-method, placement: internal}
+```
+
+The factory consumes the spec: it constructs ONLY the members marked
+internal, and GENERATES every derived artifact (gw.env, unit
+environments, secrets references) from it. Today's static files become
+generated outputs, not hand-edited config. A default spec (all-internal,
+today's wiring) means construction without a spec reproduces current
+behavior exactly. Reboot = re-read spec + start. Re-wire = edit spec +
+reconstruct derived files. The spec is the persistent wiring the
+instance reboots from.
