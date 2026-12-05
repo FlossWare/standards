@@ -17,6 +17,13 @@ cluster. OOP discipline applies to infrastructure:
   owns its own Redis queue, OpenSearch/Qdrant/Neo4j/PG stores, and its
   bound worker fleet. There is NO shared queue and NO shared mutable
   state between instances — by design, not accident.
+- **Private members are default-constructed dependencies, injected by
+  reference.** The engine is TOLD where its dependencies live ("the
+  queue is here") — QUEUE_URL, store hosts, EMBED_URL are injected
+  references, and the factory's default wiring simply points them at
+  members the instance hosts itself. Relocating a dependency (e.g. the
+  ADR-0036 queue question) is a different injection at construction,
+  never a code change in the engine or the class.
 - **The ingest hub (laptop-02) is an instance's engine.** Its workers,
   corpus, and silicon execute on behalf of the instance they are bound
   to (today: ensemble-01), calling that instance's private members.
