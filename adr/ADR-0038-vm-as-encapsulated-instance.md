@@ -82,3 +82,21 @@ today's wiring) means construction without a spec reproduces current
 behavior exactly. Reboot = re-read spec + start. Re-wire = edit spec +
 reconstruct derived files. The spec is the persistent wiring the
 instance reboots from.
+
+## Amendment 3 (2026-12-04): provisioners — the HOW travels with the realization
+
+The spec declares WHAT (contract, realization, placement, params). Each
+FAMILY REPO ships its realization's provisioner — the HOW: install,
+configure, tune, register boot, verify:
+
+- `queue-python-redis/provision.sh` — container creation with
+  maxmemory/noeviction from spec params (tonight's lessons become the
+  DEFAULT PARAMS, inherited by every future instance by construction)
+- `queue-python-postgres/provision.sh` — schema, indexes, SKIP LOCKED
+  tuning: a different HOW behind the same WHAT
+- silo / vectordb / lexicalsearch families likewise
+
+The FACTORY is a thin spec interpreter: dispatch to each bound
+realization's provisioner with its params, then generate the derived
+env/config. Today's monolithic `ensemble-vm-stack.sh` dissolves into
+the per-family provisioners it currently hardcodes.
