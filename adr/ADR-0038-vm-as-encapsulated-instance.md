@@ -100,3 +100,15 @@ The FACTORY is a thin spec interpreter: dispatch to each bound
 realization's provisioner with its params, then generate the derived
 env/config. Today's monolithic `ensemble-vm-stack.sh` dissolves into
 the per-family provisioners it currently hardcodes.
+
+## Amendment 4 (2026-12-04): substrate is a spec axis
+
+The instance is substrate-agnostic; the spec declares it:
+`substrate: vm-with-containers | containers-on-host | systemd-vm |
+chroot`. ISOLATION REQUIREMENTS pick the substrate: public instances
+take the hard VM boundary (untrusted surface, model containment);
+internal instances on trusted hosts can be flat containers (no VM
+memory tax); edge hardware takes the chroot pattern. Containers
+inside the VM are packaging convenience, not dogma (the gateway runs
+as a plain systemd unit). The engine stays outside all substrates on
+bare metal — silicon doesn't virtualize.
